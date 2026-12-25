@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0812">
+  <meta name="description" content="For Federika — Pisces × Aries · Christmas 2026">
+  <title>For Federika ✦ Ahmed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+  <script defer src="media.js"></script>
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <div class="progress"><span id="progressBar"></span></div>
+  <div class="grain"></div>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <div class="music-notes" id="musicNotes" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Hidden audio — put your own file at assets/audio/a-thousand-years.mp3 -->
+  <audio id="bgMusic" loop preload="metadata">
+    <source src="assets/audio/a-thousand-years.mp3" type="audio/mpeg">
+  </audio>
+
+  <nav class="top-nav">
+    <a class="wordmark" href="#top">F<span>✦</span>A</a>
+    <div class="nav-links">
+      <a href="#story">STORY</a>
+      <a href="#signs">US</a>
+      <a href="#archive">MEMORIES</a>
+      <a href="#gift">THE GIFT</a>
+      <a href="#finale">RING</a>
+    </div>
+    <button class="vinyl-toggle" id="vinylToggle" type="button" title="Play / Pause">
+      <span class="vinyl-disc" id="vinylDisc">
+        <span class="vinyl-label"></span>
+      </span>
+      <span class="vinyl-text" id="vinylText">PLAY</span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-orb"></div>
+    <div class="hero-orbit o1"></div>
+    <div class="hero-orbit o2"></div>
+    <div class="hero-orbit o3"></div>
+    <span class="float-star s1">✦</span>
+    <span class="float-star s2">✧</span>
+    <span class="float-star s3">⋆</span>
+    <span class="float-star s4">✦</span>
+
+    <div class="zodiac-badge reveal-hero">
+      <span>♓ PISCES</span>
+      <i>×</i>
+      <span>ARIES ♈</span>
+    </div>
+
+    <p class="eyebrow reveal-hero">CHRISTMAS NIGHT 2026 · A SONG FOR YOU</p>
+    <h1 class="hero-title reveal-hero">For <em>Federika.</em></h1>
+    <p class="hero-sub reveal-hero">A water sign who dreams.<br>A fire sign who starts things.<br>Somehow we found the same sky — and the same song.</p>
+
+    <button class="enter-button reveal-hero" id="beginButton">
+      <span>OPEN OUR UNIVERSE</span>
+      <b>↘</b>
+    </button>
+
+    <div class="hero-bottom">
+      <span>FROM AHMED · TUNISIA</span>
+      <span class="scroll-hint">SCROLL ↓</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- STORY -->
+    <section class="intro section-shell" id="story">
+      <div class="section-index reveal">01 / THE BEGINNING</div>
+      <div class="intro-grid">
+        <div class="reveal">
+          <p class="eyebrow">NOT JUST A DATE</p>
+          <h2>One story.<br><em>Two countries.</em><br><em>Two signs.</em></h2>
+        </div>
+        <div class="intro-copy reveal">
+          <p class="large-copy">You are fire. I am water. On paper we shouldn’t work this well.</p>
+          <p>But somehow the days kept adding up. The messages. The late nights. The times I was clumsy with words and still you stayed. This page is not perfect — just like me. It’s just honest.</p>
+          <div class="coordinates">
+            <span>TUNISIA</span>
+            <i class="pulse">✦</i>
+            <span>GERMANY</span>
+          </div>
+        </div>
+      </div>
+      <div class="distance-line reveal">
+        <span class="dot"></span>
+        <span class="line"></span>
+        <span class="dot"></span>
+      </div>
+      <p class="distance-caption reveal">DIFFERENT PLACES · SAME DIRECTION</p>
+    </section>
+
+    <!-- COUNTER -->
+    <section class="counter-section section-shell">
+      <div class="counter-card reveal">
+        <div class="counter-glow"></div>
+        <p class="eyebrow">THE CLOCK THAT NEVER STOPS</p>
+        <h2>Since <em>us.</em></h2>
+        <div class="counter-grid" id="counter" data-start="2025-08-19T00:00:00">
+          <div class="counter-unit">
+            <strong id="days">000</strong>
+            <span>DAYS</span>
+          </div>
+          <i class="sep">:</i>
+          <div class="counter-unit">
+            <strong id="hours">00</strong>
+            <span>HOURS</span>
+          </div>
+          <i class="sep">:</i>
+          <div class="counter-unit">
+            <strong id="minutes">00</strong>
+            <span>MINUTES</span>
+          </div>
+          <i class="sep">:</i>
+          <div class="counter-unit">
+            <strong id="seconds">00</strong>
+            <span>SECONDS</span>
+          </div>
+        </div>
+        <p class="counter-note">19 AUGUST 2025 — and still writing, even on the days I mess up.</p>
+      </div>
+    </section>
+
+    <!-- ZODIAC / US -->
+    <section class="signs-section section-shell" id="signs">
+      <div class="section-index reveal">02 / FIRE × WATER</div>
+      <div class="signs-head reveal">
+        <p class="eyebrow">WHAT THE STARS SAY · WHAT WE FEEL</p>
+        <h2>Pisces <em>×</em> Aries</h2>
+      </div>
+      <div class="signs-grid">
+        <article class="sign-card reveal">
+          <div class="sign-symbol">♓</div>
+          <h3>Ahmed · Pisces</h3>
+          <p>The one who feels everything a little too much. Dreams, softens, sometimes gets lost in his own head. Still learning how to say the right thing at the right time.</p>
+        </article>
+        <article class="sign-card aries reveal">
+          <div class="sign-symbol">♈</div>
+          <h3>Federika · Aries</h3>
+          <p>The spark. The one who starts, who moves, who doesn’t wait. Fiery, direct, full of life. The reason ordinary days suddenly feel like they matter.</p>
+        </article>
+        <article class="sign-card together reveal">
+          <div class="sign-symbol">✦</div>
+          <h3>Us</h3>
+          <p>Fire needs something to warm. Water needs somewhere to flow. We are still figuring it out — the hard days, the silly days, the quiet ones. And I still choose this.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- LITTLE THINGS -->
+    <section class="chapter section-shell">
+      <div class="section-index reveal">03 / THE LITTLE THINGS</div>
+      <div class="chapter-title reveal">
+        <p class="eyebrow">THE DETAILS ARE THE STORY</p>
+        <h2>Not every memory<br><em>needs a photograph.</em></h2>
+      </div>
+      <div class="little-things">
+        <article class="little-card reveal">
+          <span class="card-no">01</span>
+          <span class="card-symbol">✧</span>
+          <h3>The ordinary days</h3>
+          <p>Random messages. “How was your day?” Voice notes that somehow become the best part of the evening.</p>
+        </article>
+        <article class="little-card reveal">
+          <span class="card-no">02</span>
+          <span class="card-symbol">☾</span>
+          <h3>The late conversations</h3>
+          <p>One more thing turns into ten. Suddenly the night is almost over and neither of us wants to hang up.</p>
+        </article>
+        <article class="little-card reveal">
+          <span class="card-no">03</span>
+          <span class="card-symbol">♡</span>
+          <h3>The imperfect days</h3>
+          <p>The times I was dumb, said the wrong thing, or made you angry. And you still stayed. That means more than the perfect moments.</p>
+        </article>
+      </div>
+      <p class="handwritten reveal">The little things were never little to me.</p>
+    </section>
+
+    <!-- ARCHIVE -->
+    <section class="memories section-shell" id="archive">
+      <div class="section-index reveal">04 / OUR MEMORY ARCHIVE</div>
+      <div class="memories-head reveal">
+        <div>
+          <p class="eyebrow">A GALLERY THAT BELONGS TO US</p>
+          <h2>Collected <em>moments.</em></h2>
+        </div>
+        <p>Every photo. Every short video of you dancing or being cute. These are the pieces I keep. This space is only ours.</p>
+      </div>
+      <div class="filter-row reveal">
+        <button class="filter active" data-filter="all">ALL</button>
+        <button class="filter" data-filter="photo">PHOTOS</button>
+        <button class="filter" data-filter="video">VIDEOS</button>
+        <span id="mediaCount">0 MEMORIES</span>
+      </div>
+      <div class="photo-grid" id="mediaGrid">
+        <div class="empty-archive">
+          Your memories will appear here.<br>
+          <small>Add files in assets/photos & assets/videos, then list them in media.js</small>
+        </div>
+      </div>
+      <p class="archive-note"><span>✦</span> Built for 50, 80, 100+ photos and the little videos of you moving through the day.</p>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section section-shell">
+      <div class="section-index reveal">05 / CHAPTERS</div>
+      <div class="timeline-head reveal">
+        <p class="eyebrow">A STORY STILL IN PROGRESS</p>
+        <h2>Our timeline</h2>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item reveal">
+          <div class="timeline-date">19 · 08 · 2025</div>
+          <div class="timeline-pin"></div>
+          <div class="timeline-body">
+            <span>CHAPTER ONE</span>
+            <h3>The day our count began</h3>
+            <p>The beginning of a story that would cross countries, time zones, and ordinary days.</p>
+          </div>
+        </article>
+        <article class="timeline-item reveal">
+          <div class="timeline-date">THE LITTLE DAYS</div>
+          <div class="timeline-pin"></div>
+          <div class="timeline-body">
+            <span>CHAPTER TWO</span>
+            <h3>Moments only we understand</h3>
+            <p>Funny conversations, shared games, random updates, and the tiny language only we speak.</p>
+          </div>
+        </article>
+        <article class="timeline-item reveal">
+          <div class="timeline-date">THE HARDER DAYS</div>
+          <div class="timeline-pin"></div>
+          <div class="timeline-body">
+            <span>CHAPTER THREE</span>
+            <h3>When I was not at my best</h3>
+            <p>I know I can be slow, clumsy with words, and sometimes make you angry without meaning to. Thank you for still being here.</p>
+          </div>
+        </article>
+        <article class="timeline-item reveal">
+          <div class="timeline-date">25 · 12 · 2026</div>
+          <div class="timeline-pin"></div>
+          <div class="timeline-body">
+            <span>CHAPTER FOUR</span>
+            <h3>Christmas night</h3>
+            <p>Even if we are far apart tonight, this page is my way of sitting next to you for a little while.</p>
+          </div>
+        </article>
+        <article class="timeline-item reveal">
+          <div class="timeline-date">RIGHT NOW</div>
+          <div class="timeline-pin"></div>
+          <div class="timeline-body">
+            <span>CHAPTER FIVE</span>
+            <h3>Still becoming</h3>
+            <p>Not finished. Not perfect. Just two people still choosing each other, one day at a time.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONSTELLATION -->
+    <section class="interactive-section section-shell">
+      <div class="section-index reveal">06 / FIND THE STARS</div>
+      <div class="interactive-wrap">
+        <div class="interactive-copy reveal">
+          <p class="eyebrow">A CONSTELLATION FOR TWO</p>
+          <h2>Seven hidden<br><em>stars.</em></h2>
+          <p>Find them all. Each one carries a small thought. When the last star lights up, the gift opens.</p>
+          <div class="star-progress">
+            <div class="star-bar"><span id="starBar"></span></div>
+            <span id="starCount">0 / 7</span>
+          </div>
+        </div>
+        <div class="constellation reveal" id="constellation">
+          <div class="constellation-bg"></div>
+          <svg viewBox="0 0 500 350" aria-hidden="true">
+            <path d="M70 90 L180 42 L300 105 L405 50 L365 250 L210 290 L95 220 Z M180 42 L210 290 M70 90 L300 105"/>
+          </svg>
+          <button class="constellation-star s1" data-message="Even an ordinary day feels different when I get to share it with you." aria-label="Star 1">✦</button>
+          <button class="constellation-star s2" data-message="I love the little details that make our story only ours." aria-label="Star 2">✦</button>
+          <button class="constellation-star s3" data-message="You are a person, not a perfect idea. I want the real you." aria-label="Star 3">✦</button>
+          <button class="constellation-star s4" data-message="Two countries are part of our story. They are not the whole story." aria-label="Star 4">✦</button>
+          <button class="constellation-star s5" data-message="I know I mess up sometimes. Thank you for still choosing patience." aria-label="Star 5">✦</button>
+          <button class="constellation-star s6" data-message="There are so many memories we have not made yet." aria-label="Star 6">✦</button>
+          <button class="constellation-star s7" data-message="The last star is simple: I am glad our paths crossed." aria-label="Star 7">✦</button>
+          <div class="star-message" id="starMessage">The stars are waiting for you.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIFT BOX + LETTER (the big new moment) -->
+    <section class="gift-section section-shell" id="gift">
+      <div class="section-index reveal">07 / THE GIFT</div>
+      <div class="gift-intro reveal">
+        <p class="eyebrow">SOMETHING I WANTED TO GIVE YOU</p>
+        <h2>Open the box.</h2>
+        <p class="gift-hint" id="giftHint">Find all seven stars first… then come back here.</p>
+      </div>
+
+      <div class="gift-stage" id="giftStage">
+        <!-- locked state -->
+        <div class="gift-locked" id="giftLocked">
+          <div class="lock-icon">✧</div>
+          <p>The gift is still closed.<br><small>Find the seven stars above to unlock it.</small></p>
+        </div>
+
+        <!-- the actual gift experience -->
+        <div class="gift-experience hidden" id="giftExperience">
+          <div class="gift-box-wrap" id="giftBoxWrap">
+            <div class="gift-box" id="giftBox">
+              <div class="box-lid" id="boxLid">
+                <div class="lid-bow">
+                  <div class="bow-loop left"></div>
+                  <div class="bow-loop right"></div>
+                  <div class="bow-center"></div>
+                </div>
+              </div>
+              <div class="box-body">
+                <div class="box-front"></div>
+              </div>
+            </div>
+            <p class="tap-hint" id="tapHint">Tap the gift to open it</p>
+          </div>
+
+          <!-- letter + bears -->
+          <div class="letter-reveal" id="letterReveal">
+            <div class="bears">
+              <div class="bear bear-left" aria-hidden="true">
+                <div class="bear-ear left"></div>
+                <div class="bear-ear right"></div>
+                <div class="bear-face">
+                  <div class="bear-eye left"></div>
+                  <div class="bear-eye right"></div>
+                  <div class="bear-nose"></div>
+                </div>
+                <div class="bear-arm"></div>
+              </div>
+              <div class="bear bear-right" aria-hidden="true">
+                <div class="bear-ear left"></div>
+                <div class="bear-ear right"></div>
+                <div class="bear-face">
+                  <div class="bear-eye left"></div>
+                  <div class="bear-eye right"></div>
+                  <div class="bear-nose"></div>
+                </div>
+                <div class="bear-arm"></div>
+              </div>
+            </div>
+
+            <div class="paper" id="paper">
+              <div class="paper-shadow"></div>
+              <div class="paper-content" id="letterContent">
+                <div class="paper-top">
+                  <span>FOR FEDERIKA</span>
+                  <span>25.12.2026</span>
+                </div>
+                <div class="paper-body">
+                  <p class="paper-greeting">Kedves Federika,</p>
+
+                  <p>Tudom, hogy néha ostoba vagyok. Rosszul fogalmazok, rossz időben szólok, vagy egyszerűen nem veszem észre, amikor valami fontos lenne. És tudom, hogy emiatt néha dühös vagy rám. Nem akarom ezt elbagatellizálni. Bocsánatot kérek azokért a pillanatokért.</p>
+
+                  <p>De azt is szeretném, ha tudnád: még ezek után is téged választok. Nem azért, mert tökéletes vagyok, hanem mert te vagy az, akivel tovább akarom írni ezt a történetet — a csendes napokat, a nevetős estéket, a nehéz beszélgetéseket is.</p>
+
+                  <p>Ez az oldal nem tudja elmondani helyettem mindazt, amit érzek. Csak egy kis darab belőlem, amit neked készítettem. Időt, gondolatot és szeretetet tettem bele. Remélem, hogy karácsony estéjén, amikor ezt olvasod, egy kicsit közelebb érzed magad hozzám, még ha távol is vagyunk egymástól.</p>
+
+                  <p>Köszönöm, hogy a valódi engem is elfogadod — a butaságaimmal, a hibáimmal, a lassúságaimmal együtt. És köszönöm, hogy még mindig itt vagy.</p>
+
+                  <p>Remélem, hogy egyszer majd személyesen is adhatok neked valamit, amit a kezedbe foghatsz. Addig is szeretném, ha tudnád: fontos vagy nekem. Nagyon.</p>
+
+                  <p class="paper-sign">Szeretettel,<br><em>Ahmed</em></p>
+                </div>
+                <div class="paper-footer">
+                  <span>♓ × ♈</span>
+                  <span>19.08.2025 — ∞</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINALE / RING -->
+    <section class="finale section-shell" id="finale">
+      <div class="section-index reveal">08 / ONE LAST THING</div>
+      <p class="eyebrow reveal">SOMETHING TO KEEP</p>
+      <h2 class="finale-title reveal">
+        If I could place a little piece<br>
+        of the night sky in your hands…<br>
+        <em>it might look like this.</em>
+      </h2>
+      <p class="finale-sub reveal">A small light for the future I hope we get to build.</p>
+
+      <div class="ring-stage reveal" id="ringStage">
+        <div class="ring-glow"></div>
+        <div class="ring-sparkles" id="ringSparkles"></div>
+        <div id="ringCanvas" aria-label="Interactive ring"></div>
+        <div class="ring-fallback" aria-hidden="true">
+          <div class="fallback-band"></div>
+          <div class="fallback-stone"></div>
+        </div>
+        <div class="ring-caption">DRAG TO TURN · MADE FOR YOU</div>
+      </div>
+
+      <div class="final-message reveal">
+        <span>FOR FEDERIKA</span>
+        <h2>Not a goodbye.<br><em>A someday.</em></h2>
+        <p>I hope one day I can give you something beautiful in person. Until then, this is a little promise of effort, thought, and hope.</p>
+
+        <div class="closing-note">
+          <p>Tudom, hogy ez nem olyan ajándék, mint amit személyesen szeretnék neked adni. Szerettem volna mégis készíteni neked valamit, amibe időt, gondolatot és szeretetet tehetek.</p>
+          <p class="last-line">Merry Christmas, Federika.<br>From the other side of the sky — <em>Ahmed</em>.</p>
+        </div>
+
+        <button id="restartButton" type="button">START THE JOURNEY AGAIN ↗</button>
+      </div>
+
+      <footer>
+        <span>MADE WITH CARE</span>
+        <span>PISCES × ARIES</span>
+        <span>✦ AHMED</span>
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+</body>
+</html>
